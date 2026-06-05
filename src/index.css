@@ -699,3 +699,17 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Responsive Diagnostic results container */
+.diagnostic-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .diagnostic-container {
+    flex-direction: row;
+  }
+}

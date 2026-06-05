@@ -635,18 +635,18 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
           </div>
           
           <div className={`nav-item ${activeTab === 'mentors' ? 'active' : ''} ${isFeatureLocked('mentors') ? 'locked' : ''}`} 
-               onClick={() => { if (!isFeatureLocked('mentors')) { setActiveTab('mentors'); setMobileMenuOpen(false); } else { setPricingModalOpen(true); } }}>
+               onClick={() => { setActiveTab('mentors'); setMobileMenuOpen(false); }}>
             <Users size={18} /> Mentors Africains {isFeatureLocked('mentors') && <Lock size={12} style={{marginLeft:'auto'}} />}
           </div>
 
           <div className={`nav-item ${activeTab === 'marketplace' ? 'active' : ''} ${isFeatureLocked('marketplace') ? 'locked' : ''}`}
-               onClick={() => { if (!isFeatureLocked('marketplace')) { setActiveTab('marketplace'); setMobileMenuOpen(false); } else { setPricingModalOpen(true); } }}>
+               onClick={() => { setActiveTab('marketplace'); setMobileMenuOpen(false); }}>
             <PhoneCall size={18} /> Marketplace Experts {isFeatureLocked('marketplace') && <Lock size={12} style={{marginLeft:'auto'}} />}
           </div>
 
           <span className="nav-section-title">Outils & Actions</span>
           <div className={`nav-item ${activeTab === 'simulator' ? 'active' : ''} ${isFeatureLocked('simulator') ? 'locked' : ''}`}
-               onClick={() => { if (!isFeatureLocked('simulator')) { setActiveTab('simulator'); setMobileMenuOpen(false); } else { setPricingModalOpen(true); } }}>
+               onClick={() => { setActiveTab('simulator'); setMobileMenuOpen(false); }}>
             <Play size={18} /> Simulateur Business {isFeatureLocked('simulator') && <Lock size={12} style={{marginLeft:'auto'}} />}
           </div>
           <div className={`nav-item ${activeTab === 'docs' ? 'active' : ''}`} onClick={() => { setActiveTab('docs'); setMobileMenuOpen(false); }}>
@@ -657,7 +657,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
           </div>
           
           <div className={`nav-item ${activeTab === 'certifications' ? 'active' : ''} ${isFeatureLocked('certifications') ? 'locked' : ''}`}
-               onClick={() => { if (!isFeatureLocked('certifications')) { setActiveTab('certifications'); setMobileMenuOpen(false); } else { setPricingModalOpen(true); } }}>
+               onClick={() => { setActiveTab('certifications'); setMobileMenuOpen(false); }}>
             <Award size={18} /> Certifications {isFeatureLocked('certifications') && <Lock size={12} style={{marginLeft:'auto'}} />}
           </div>
 
@@ -698,17 +698,35 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
 
       {/* Main Content Viewport */}
       <main className="main-content">
-        
-        {/* Banner Informing User about locking constraints when Starter/Business */}
-        {user.plan === 'Starter' && (
-          <div className="glass-panel fade-in" style={{ padding: '0.75rem 1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: '4px solid var(--accent)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <AlertCircle size={20} style={{ color: 'var(--accent)' }} />
-              <p style={{ fontSize: '0.85rem' }}>Vous utilisez la version <strong>Starter</strong>. Débloquez les Mentors, le Simulateur, et la Marketplace avec la version supérieure.</p>
+        {isFeatureLocked(activeTab) ? (
+          <div className="fade-in glass-panel" style={{ padding: '3.5rem 2rem', textAlign: 'center', maxWidth: '600px', margin: '2rem auto', border: '1px solid var(--accent)' }}>
+            <Lock size={48} style={{ color: 'var(--accent)', marginBottom: '1.5rem', marginLeft: 'auto', marginRight: 'auto', display: 'block' }} />
+            <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: 'var(--text-primary)' }}>Module Premium Verrouillé 🔐</h2>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '0.95rem', lineHeight: '1.6' }}>
+              Ce module d'élite nécessite l'abonnement <strong>{['marketplace', 'certifications'].includes(activeTab) ? 'Premium' : 'Business'}</strong>.
+              Mettez à niveau votre compte pour débloquer l'accès à cet outil stratégique et booster votre réussite.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+              <button className="btn btn-accent" style={{ padding: '0.75rem 2rem' }} onClick={() => setPricingModalOpen(true)}>
+                Mettre à niveau mon forfait
+              </button>
+              <button className="btn btn-outline" style={{ fontSize: '0.8rem' }} onClick={() => setActiveTab('dashboard')}>
+                Retour au Tableau de Bord
+              </button>
             </div>
-            <button className="btn btn-accent btn-sm" style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }} onClick={() => setPricingModalOpen(true)}>Upgrade</button>
           </div>
-        )}
+        ) : (
+          <>
+            {/* Banner Informing User about locking constraints when Starter/Business */}
+            {user.plan === 'Starter' && (
+              <div className="glass-panel fade-in" style={{ padding: '0.75rem 1rem', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: '4px solid var(--accent)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <AlertCircle size={20} style={{ color: 'var(--accent)' }} />
+                  <p style={{ fontSize: '0.85rem' }}>Vous utilisez la version <strong>Starter</strong>. Débloquez les Mentors, le Simulateur, et la Marketplace avec la version supérieure.</p>
+                </div>
+                <button className="btn btn-accent btn-sm" style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }} onClick={() => setPricingModalOpen(true)}>Upgrade</button>
+              </div>
+            )}
 
         {/* ========================================================================= */}
         {/* TAB 1: DASHBOARD */}
@@ -762,39 +780,91 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
             {/* Main dashboard widgets grid */}
             <div className="dashboard-grid">
               
-              {/* Left Widget: Current Roadmap progress */}
-              <div className="glass-panel" style={{ padding: '1.5rem', gridColumn: 'span 2' }}>
-                <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Compass size={20} style={{ color: 'var(--primary)' }} /> Votre Parcours Recommandé
-                </h3>
-                {user.diagnostic ? (
-                  <div>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                      Basé sur votre secteur : <strong>{user.diagnostic.sector}</strong>. Complétez chaque étape pour acquérir vos compétences.
-                    </p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                      {user.diagnostic.recommendedPath.map((step, idx) => (
-                        <div key={idx} className="glass-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem' }}>
-                          <span style={{ fontSize: '0.9rem', fontWeight: '500' }}>{step}</span>
-                          <span className="btn btn-primary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} onClick={() => setActiveTab('courses')}>
-                            Lancer
-                          </span>
-                        </div>
-                      ))}
+              {/* Left Widget: Current Roadmap progress & Chart */}
+              <div style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                {/* SVG Revenue Growth Area Chart */}
+                <div className="glass-panel" style={{ padding: '1.5rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                    <div>
+                      <h3 style={{ fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <TrendingUp size={20} style={{ color: 'var(--primary)' }} /> Croissance simulée des Revenus
+                      </h3>
+                      <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Évolution de l'entreprise (en FCFA)</p>
                     </div>
+                    <span style={{ fontSize: '0.90rem', fontWeight: 'bold', color: 'var(--primary)' }}>+14.5% ce mois</span>
                   </div>
-                ) : (
-                  <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-                    <AlertCircle size={36} style={{ color: 'var(--accent)', marginBottom: '1rem' }} />
-                    <h4 style={{ marginBottom: '0.5rem' }}>Diagnostic entrepreneurial non complété</h4>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-                      Répondez au questionnaire pour évaluer vos forces et obtenir votre plan d'apprentissage sur-mesure.
-                    </p>
-                    <button className="btn btn-primary" onClick={() => setActiveTab('diagnostic')}>
-                      Passer le diagnostic maintenant <ArrowRight size={16} />
-                    </button>
-                  </div>
-                )}
+                  {/* Custom SVG line chart */}
+                  <svg viewBox="0 0 500 150" style={{ width: '100%', height: '150px', overflow: 'visible' }}>
+                    <defs>
+                      <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.4" />
+                        <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    {/* Grid lines */}
+                    <line x1="0" y1="30" x2="500" y2="30" stroke="rgba(255,255,255,0.05)" strokeDasharray="3" />
+                    <line x1="0" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.05)" strokeDasharray="3" />
+                    <line x1="0" y1="110" x2="500" y2="110" stroke="rgba(255,255,255,0.05)" strokeDasharray="3" />
+                    
+                    {/* Gradient Area under line */}
+                    <path
+                      d="M 0 150 Q 100 120 200 90 T 400 40 L 500 20 L 500 150 Z"
+                      fill="url(#chartGlow)"
+                    />
+                    
+                    {/* Smooth curve line */}
+                    <path
+                      d="M 0 150 Q 100 120 200 90 T 400 40 L 500 20"
+                      fill="none"
+                      stroke="var(--primary)"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    
+                    {/* Interactive points */}
+                    <circle cx="200" cy="90" r="5" fill="var(--accent)" stroke="var(--bg-dark)" strokeWidth="2" />
+                    <circle cx="500" cy="20" r="5" fill="var(--primary)" stroke="var(--bg-dark)" strokeWidth="2" />
+                    
+                    {/* Labels */}
+                    <text x="200" y="80" fill="var(--text-primary)" fontSize="10" textAnchor="middle">Mois 3: 250k</text>
+                    <text x="475" y="15" fill="var(--text-primary)" fontSize="10" textAnchor="end">Mois 6: 1.2M</text>
+                  </svg>
+                </div>
+
+                {/* Progress Roadmap Widget */}
+                <div className="glass-panel" style={{ padding: '1.5rem' }}>
+                  <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Compass size={20} style={{ color: 'var(--primary)' }} /> Votre Parcours Recommandé
+                  </h3>
+                  {user.diagnostic ? (
+                    <div>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                        Basé sur votre secteur : <strong>{user.diagnostic.sector}</strong>. Complétez chaque étape pour acquérir vos compétences.
+                      </p>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        {user.diagnostic.recommendedPath.map((step, idx) => (
+                          <div key={idx} className="glass-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem' }}>
+                            <span style={{ fontSize: '0.9rem', fontWeight: '500' }}>{step}</span>
+                            <span className="btn btn-primary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} onClick={() => setActiveTab('courses')}>
+                              Lancer
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
+                      <AlertCircle size={36} style={{ color: 'var(--accent)', marginBottom: '1rem' }} />
+                      <h4 style={{ marginBottom: '0.5rem' }}>Diagnostic entrepreneurial non complété</h4>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
+                        Répondez au questionnaire pour évaluer vos forces et obtenir votre plan d'apprentissage sur-mesure.
+                      </p>
+                      <button className="btn btn-primary" onClick={() => setActiveTab('diagnostic')}>
+                        Passer le diagnostic maintenant <ArrowRight size={16} />
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Right Widget: Current Badges & Achievements */}
@@ -936,10 +1006,21 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
             {user.diagnostic && !diagnosticLoading && (
               <div className="glass-panel fade-in" style={{ padding: '2rem', marginTop: '2rem', border: '1px solid var(--accent)' }}>
                 <h3 style={{ marginBottom: '1.5rem', textAlign: 'center' }}>Résultats de votre Diagnostic Entrepreneurial</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', mdDirection: 'row', gap: '2rem', alignItems: 'center', justifyContent: 'center' }}>
-                  <div className="score-badge">
-                    <span className="score-num">{user.diagnostic.score}</span>
-                    <span className="score-lbl">Score / 100</span>
+                <div className="diagnostic-container">
+                  <div style={{ position: 'relative', width: '120px', height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="120" height="120" viewBox="0 0 120 120" style={{ transform: 'rotate(-90deg)' }}>
+                      <circle cx="60" cy="60" r="50" fill="transparent" stroke="rgba(16,185,129,0.1)" strokeWidth="8" />
+                      <circle cx="60" cy="60" r="50" fill="transparent" stroke="var(--accent)" strokeWidth="8"
+                              strokeDasharray={`${2 * Math.PI * 50}`}
+                              strokeDashoffset={`${2 * Math.PI * 50 * (1 - user.diagnostic.score / 100)}`}
+                              strokeLinecap="round"
+                              style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+                      />
+                    </svg>
+                    <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                      <span style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--text-primary)', lineHeight: '1' }}>{user.diagnostic.score}</span>
+                      <span style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', textTransform: 'uppercase', marginTop: '2px', fontWeight: 'bold' }}>Score / 100</span>
+                    </div>
                   </div>
                   <div style={{ flex: 1 }}>
                     <h4 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>Forces identifiées :</h4>
@@ -1578,7 +1659,13 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
                     </pre>
                     <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
                       <button className="btn btn-accent" onClick={() => {
-                        alert("Téléchargement du fichier texte lancé !");
+                        const blob = new Blob([generatedDoc], { type: 'text/plain;charset=utf-8' });
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = `${docType}-${docParams.companyName.replace(/\s+/g, '_')}.txt`;
+                        link.click();
+                        URL.revokeObjectURL(url);
                       }}>Télécharger en format .txt</button>
                       <button className="btn btn-outline" onClick={() => setGeneratedDoc(null)}>Effacer</button>
                     </div>
@@ -2177,6 +2264,8 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
             </div>
           </div>
         )}
+      </>
+    )}
 
       </main>
 
