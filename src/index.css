@@ -713,3 +713,94 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: row;
   }
 }
+
+/* Sidebar Backdrop overlay for mobile */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99;
+}
+
+/* Responsive Layout Grid utilities */
+.mentors-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .mentors-layout {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+.simulator-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .simulator-layout {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .docs-layout {
+    grid-template-columns: 380px 1fr;
+  }
+}
+
+.challenges-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .challenges-layout {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.community-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .community-layout {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.kids-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .kids-layout {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+.course-details-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .course-details-layout {
+    grid-template-columns: 1fr 280px;
+  }
+}

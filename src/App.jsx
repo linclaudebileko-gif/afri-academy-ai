@@ -580,6 +580,11 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
         </button>
       </header>
 
+      {/* Sidebar Backdrop Overlay for Mobile */}
+      {mobileMenuOpen && (
+        <div className="sidebar-overlay" onClick={() => setMobileMenuOpen(false)}></div>
+      )}
+
       {/* Sidebar Navigation */}
       <aside className={`sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="brand">
@@ -1166,7 +1171,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
                   </button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '2rem' }}>
+                <div className="course-details-layout">
                   {/* Left: Active Lesson Content */}
                   <div>
                     {!quizActive ? (
@@ -1393,7 +1398,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               Simulez des entretiens et bénéficiez des conseils stratégiques des plus grands entrepreneurs du continent.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '2rem' }}>
+            <div className="mentors-layout">
               {/* Mentor selection list */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {mentors.map(m => (
@@ -1473,7 +1478,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               Testez vos réflexes entrepreneuriaux dans des scénarios critiques et observez l'impact direct sur vos métriques.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '2rem' }}>
+            <div className="simulator-layout">
               {/* Left Column: Active Scenario */}
               <div className="glass-panel" style={{ padding: '2rem' }}>
                 {!simGameOver ? (
@@ -1589,7 +1594,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               Générez instantanément des documents professionnels structurés et adaptés au contexte économique africain.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: '2rem' }}>
+            <div className="docs-layout">
               {/* Form Input area */}
               <div className="glass-panel" style={{ padding: '1.5rem', height: 'fit-content' }}>
                 <form onSubmit={generateDocument}>
@@ -1691,7 +1696,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               Validez des défis réels sur le terrain pour accumuler des Étoiles et grimper dans le classement national.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '2rem' }}>
+            <div className="challenges-layout">
               {/* Left Column: Challenge lists */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {weeklyChallenges.map(ch => {
@@ -1920,7 +1925,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               Échangez avec des milliers d'entrepreneurs africains, partagez vos succès et inscrivez-vous aux Masterclass de la semaine.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '2rem' }}>
+            <div className="community-layout">
               {/* Left Column: Social Feed */}
               <div>
                 {/* Create post box */}
@@ -2173,7 +2178,7 @@ Modalités de paiement : 50% à la commande, 50% à la livraison (Wave ou MTN Mo
               <span style={{ fontSize: '2.5rem' }}>🐷</span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '2rem' }}>
+            <div className="kids-layout">
               {/* Active Kids lesson */}
               <div className="glass-panel" style={{ padding: '2rem', borderRadius: 'var(--radius-lg)', borderColor: 'var(--kids-primary)' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--kids-secondary)', fontWeight: 'bold', uppercase: true }}>
